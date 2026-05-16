@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>免费PDF文献搜索</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">📚</span>
+                <h1>免费文献搜索 · 开放获取</h1>
+            </div>
+            <p class="subtitle">一站式搜索 5 大开放文献数据库，聚合免费 PDF 下载链接</p>
+        </header>
+
+        <!-- Search Bar -->
+        <div class="search-section">
+            <form id="searchForm" class="search-form">
+                <div class="search-input-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="输入论文标题、关键词或DOI..." 
+                        autocomplete="off"
+                        autofocus
+                    >
+                    <button type="button" id="clearBtn" class="clear-btn" aria-label="清除">✕</button>
+                </div>
+                <button type="submit" id="searchBtn" class="search-btn">
+                    <span class="btn-text">搜索</span>
+                </button>
+            </form>
+
+            <!-- Source Toggles -->
+            <div class="source-toggle-bar">
+                <span class="label">📡 数据源：</span>
+                <label class="source-toggle active" data-source="semantic">
+                    <input type="checkbox" checked> Semantic Scholar
+                </label>
+                <label class="source-toggle active" data-source="arxiv">
+                    <input type="checkbox" checked> arXiv
+                </label>
+                <label class="source-toggle active" data-source="pubmed">
+                    <input type="checkbox" checked> PubMed
+                </label>
+                <label class="source-toggle active" data-source="openalex">
+                    <input type="checkbox" checked> OpenAlex
+                </label>
+                <label class="source-toggle active" data-source="crossref">
+                    <input type="checkbox" checked> CrossRef
+                </label>
+                <span style="flex:1"></span>
+                <label class="source-toggle" id="pdfOnlyToggle" style="border-color:var(--badge-pdf);color:var(--badge-pdf);gap:6px;">
+                    <input type="checkbox" id="pdfOnlyCheckbox"> 📄 仅显示可下载PDF
+                </label>
+            </div>
+
+            <div class="search-hints">
+                <span>试试：</span>
+                <button class="hint-btn" data-hint="machine learning">machine learning</button>
+                <button class="hint-btn" data-hint="transformer attention">transformer attention</button>
+                <button class="hint-btn" data-hint="deep learning">deep learning</button>
+                <button class="hint-btn" data-hint="reinforcement learning">reinforcement learning</button>
+            </div>
+        </div>
+
+        <!-- Status / Progress -->
+        <div id="status" class="status hidden"></div>
+
+        <!-- Results -->
+        <div id="results" class="results hidden">
+            <div class="results-header">
+                <h2>搜索结果</h2>
+                <div class="results-meta">
+                    <span id="resultCount" class="result-count">0</span>
+                    <span>篇文献</span>
+                    <span class="separator">|</span>
+                    <span class="source-badges">
+                        <span class="badge badge-semantic">Semantic Scholar</span>
+                        <span class="badge badge-arxiv">arXiv</span>
+                        <span class="badge badge-pubmed">PubMed</span>
+                        <span class="badge badge-openalex">OpenAlex</span>
+                        <span class="badge badge-crossref">CrossRef</span>
+                    </span>
+                </div>
+            </div>
+            <div id="resultsList" class="results-list"></div>
+        </div>
+
+        <!-- No Results -->
+        <div id="noResults" class="no-results hidden">
+            <div class="no-results-icon">📭</div>
+            <h3>未找到相关文献</h3>
+            <p>试试其他关键词，或检查网络连接</p>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>
+                数据来源：
+                <a href="https://api.semanticscholar.org/" target="_blank">Semantic Scholar</a> ·
+                <a href="https://arxiv.org/" target="_blank">arXiv</a> ·
+                <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank">PubMed</a> ·
+                <a href="https://openalex.org/" target="_blank">OpenAlex</a> ·
+                <a href="https://www.crossref.org/" target="_blank">CrossRef</a>
+                <br>
+               仅搜索开放获取(Open Access)文献，所有API免费使用，无需注册
+            </p>
+            <p class="footer-note">本工具仅供学习参考，请尊重版权，合理使用</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
